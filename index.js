@@ -34,6 +34,7 @@ app.use(async (req, res, next) => {
   }
 });
 
-if (!process.env.VERCEL) app.listen(cfg.port, () => console.log(`VanDesk API on http://localhost:${cfg.port}`));
-
+if (!process.env.VERCEL) {
+  app.listen(cfg.port, '0.0.0.0', () => console.log(`VanDesk API on port ${cfg.port}`));
+}
 module.exports = app;

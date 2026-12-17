@@ -34,7 +34,10 @@ app.use(async (req, res, next) => {
   }
 });
 
-if (!process.env.VERCEL) {
-  app.listen(cfg.port, '0.0.0.0', () => console.log(`VanDesk API on port ${cfg.port}`));
-}
+const port = Number(process.env.PORT) || cfg.port || 3000;
+console.log('Starting HTTP server on port:', port, 'VERCEL:', process.env.VERCEL);
+
+app.listen(port, '0.0.0.0', () => {
+  console.log(`VanDesk API listening on port ${port}`);
+});
 module.exports = app;
